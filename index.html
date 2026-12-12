@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>لائحة ممارسة مهنة الهندسة</title>
+<meta name="theme-color" content="#2F4A34">
+<meta name="description" content="لائحة ممارسة مهنة الهندسة الصادرة عن نقابة المهندسين المصرية، إصدار يوليو 2025.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="لائحة المهنة">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+
+<style>
+:root{
+  --green-1:#2F4A34; --green-2:#56704F; --green-3:#8FAF86;
+  --cream:#FBF8EE; --gold:#E7C36A; --ink:#F4F7F1;
+  --glass-bg:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.07));
+  --glass-line:rgba(255,255,255,.34);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  color:var(--ink);font-family:Tahoma,'Segoe UI',Arial,sans-serif;overflow:hidden;
+  background:#1B2A20;touch-action:none;user-select:none;-webkit-user-select:none;
+}
+/* animated, glassy backdrop */
+.backdrop{position:fixed;inset:-20%;z-index:-1;
+  background:
+    radial-gradient(40% 35% at 20% 25%,rgba(143,175,134,.85),transparent 70%),
+    radial-gradient(38% 34% at 80% 30%,rgba(231,195,106,.45),transparent 70%),
+    radial-gradient(45% 40% at 60% 85%,rgba(86,112,79,.9),transparent 70%),
+    radial-gradient(35% 30% at 10% 90%,rgba(251,248,238,.35),transparent 70%),
+    linear-gradient(160deg,#1B2A20,#2F4A34 55%,#1B2A20);
+  filter:blur(8px);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate3d(-3%,-2%,0) scale(1)}100%{transform:translate3d(3%,3%,0) scale(1.08)}}
+
+.glass{background:var(--glass-bg);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);
+  border:1px solid var(--glass-line);box-shadow:0 10px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.38)}
+button,input{font:inherit;color:inherit}
+.btn{appearance:none;cursor:pointer;min-width:44px;min-height:44px;padding:8px 12px;border-radius:14px;border:1px solid var(--glass-line);
+  background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.08));color:var(--ink);font-size:16px;font-weight:700;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 14px rgba(0,0,0,.2);
+  position:relative;overflow:hidden;transition:transform .28s cubic-bezier(.34,1.56,.64,1),background .2s,box-shadow .25s;touch-action:manipulation}
+.btn::after,.toc li button::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.6),rgba(255,255,255,0) 60%)}
+.btn:hover{background:linear-gradient(160deg,rgba(255,255,255,.44),rgba(255,255,255,.14));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 20px rgba(231,195,106,.25)}
+.btn.press,.toc li button.press{transform:scale(.9) translate3d(var(--tx,0px),var(--ty,0px),0);box-shadow:inset 0 2px 6px rgba(0,0,0,.25),0 0 22px rgba(231,195,106,.45)}
+.btn.press::after,.toc li button.press::after{opacity:1}
+.btn.bounce,.toc li button.bounce{animation:bounce .45s cubic-bezier(.3,.7,.3,1)}
+@keyframes bounce{0%{transform:scale(.9)}45%{transform:scale(1.08)}75%{transform:scale(.98)}100%{transform:scale(1)}}
+.ripple{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:rgba(255,255,255,.7);pointer-events:none;animation:rip .6s ease-out forwards;z-index:3}
+@keyframes rip{from{transform:scale(1);opacity:.8}to{transform:scale(9);opacity:0}}
+.btn:disabled{opacity:.35;cursor:default;transform:none}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn.gold{background:linear-gradient(160deg,#F5DB93,#C99A3B);color:#1B2A20;border-color:rgba(255,240,200,.7)}
+
+/* top bar, colored like the original green header */
+.top{position:fixed;top:0;inset-inline:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:calc(env(safe-area-inset-top,0px) + 10px) max(14px,env(safe-area-inset-right,0px)) 10px max(14px,env(safe-area-inset-left,0px));
+  background:linear-gradient(90deg,rgba(47,74,52,.78),rgba(86,112,79,.66));border-bottom:1px solid var(--glass-line);
+  backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%)}
+.title{font-weight:700;font-size:11px;letter-spacing:.06em;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+  background:linear-gradient(100deg,#FBF8EE 0%,#E7C36A 40%,#FBF8EE 60%,#8FAF86 100%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.top{flex-direction:column;align-items:stretch;gap:6px}
+.top .row{display:flex;justify-content:flex-start;align-items:center;gap:8px}
+#tocBtn{min-width:0}
+.top .right{display:flex;gap:8px;align-items:center}
+
+/* stage */
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:70px 10px 96px;overflow:hidden}
+.sheet{position:relative;width:min(92vw,calc((100dvh - 180px) * .7032));aspect-ratio:886/1260;background:#fff;
+  box-shadow:0 2px 3px rgba(0,0,0,.3),0 22px 48px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.18);
+  transform-origin:50% 50%;will-change:transform;transition:transform .34s cubic-bezier(.2,.7,.2,1);overflow:hidden;border-radius:3px}
+.sheet.drag{transition:none}
+.sheet img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.sheen{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.7) 50%,transparent 65%);background-size:300% 100%;background-position:120% 0}
+.sheet.flash .sheen{animation:sweep .7s ease-out}
+@keyframes sweep{0%{opacity:.9;background-position:120% 0}100%{opacity:0;background-position:-120% 0}}
+.hotL,.hotR{position:absolute;top:0;bottom:0;width:20%;z-index:2}
+.credit{display:none;position:absolute;left:50%;bottom:1.4%;transform:translateX(-50%);z-index:3;white-space:nowrap;
+  font-size:clamp(7px,1.45vw,10.5px);line-height:1.6;color:#2F4A34;background:rgba(255,255,255,.8);padding:1px 10px;border-radius:999px;
+  box-shadow:0 1px 4px rgba(0,0,0,.12);pointer-events:none}
+.credit.on{display:block}
+.hotR{right:0}.hotL{left:0}
+
+/* bottom control dock */
+.dock{position:fixed;bottom:0;inset-inline:0;z-index:20;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;
+  padding:10px max(12px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 10px) max(12px,env(safe-area-inset-left,0px));
+  background:linear-gradient(0deg,rgba(27,42,32,.85),rgba(27,42,32,.35));border-top:1px solid var(--glass-line);
+  backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%)}
+.group{display:flex;gap:6px;align-items:center}
+.pagebox{position:relative}
+.pagebtn{min-width:86px;font-variant-numeric:tabular-nums}
+.pop{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);width:230px;padding:14px;border-radius:18px;z-index:30;display:none}
+.pop.open{display:block;animation:rise .25s ease-out}
+@keyframes rise{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+.pop label{display:block;font-size:14px;margin-bottom:8px;color:#E9EFE7}
+.spin{display:flex;align-items:stretch;gap:8px}
+.spin input{flex:1;min-width:0;text-align:center;font-size:22px;font-weight:800;padding:8px;border-radius:12px;border:1px solid var(--glass-line);background:rgba(0,0,0,.25);color:#fff;font-variant-numeric:tabular-nums}
+.spin .stack{display:flex;flex-direction:column;gap:6px}
+.spin .stack .btn{min-width:44px;min-height:30px;padding:2px 8px;font-size:14px}
+.go{width:100%;margin-top:10px}
+.zoomgrp{display:flex;align-items:center;gap:4px;padding:4px;border-radius:16px}
+.zoomv{min-width:52px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;font-size:14px}
+
+/* sidebar index */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(10,20,14,.35);opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.open{opacity:1;pointer-events:auto}
+.toc{position:fixed;top:0;bottom:0;right:0;width:min(88vw,380px);z-index:50;transform:translateX(105%);transition:transform .38s cubic-bezier(.2,.7,.2,1);
+  display:flex;flex-direction:column;border-radius:26px 0 0 26px;padding:0}
+.toc.open{transform:translateX(0)}
+.toc header{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 18px) 18px 14px}
+.toc h2{margin:0;font-size:22px;font-weight:900;background:linear-gradient(100deg,#FBF8EE,#E7C36A,#FBF8EE);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+.toc ol{list-style:none;margin:0;padding:6px 10px 30px;overflow-y:auto;flex:1;-webkit-overflow-scrolling:touch}
+.toc li button{position:relative;overflow:hidden;transition:transform .28s cubic-bezier(.34,1.56,.64,1),background .2s;width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:right;padding:12px 12px;margin-bottom:6px;border-radius:14px;
+  border:1px solid transparent;background:transparent;cursor:pointer;font-size:15px;line-height:1.5;color:var(--ink)}
+.toc li button:hover{background:rgba(255,255,255,.12);border-color:var(--glass-line)}
+.toc li button.now{background:linear-gradient(120deg,rgba(231,195,106,.35),rgba(255,255,255,.1));border-color:rgba(231,195,106,.7)}
+.toc .pn{flex:none;min-width:40px;text-align:center;padding:4px 8px;border-radius:10px;background:rgba(0,0,0,.25);font-weight:800;font-variant-numeric:tabular-nums;color:var(--gold)}
+.toc .sub{display:block;font-size:12px;color:#C9D6CB;margin-top:2px}
+
+/* title screen */
+.intro{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;transition:opacity .5s,visibility .5s}
+.intro.gone{opacity:0;visibility:hidden}
+.intro .card{width:min(92vw,420px);border-radius:28px;padding:20px;text-align:center;
+  background:linear-gradient(160deg,rgba(47,74,52,.78),rgba(86,112,79,.6));border:1px solid rgba(231,195,106,.55);
+  box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 60px rgba(231,195,106,.18)}
+.intro img{width:100%;aspect-ratio:886/1260;object-fit:cover;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.intro h1{margin:16px 0 6px;font-size:24px;font-weight:900;color:#FBF8EE}
+.intro p{margin:0 0 16px;color:#DCE7DA;font-size:14px;line-height:1.7}
+.intro .btn{width:100%;min-height:50px;font-size:17px;animation:glow 2.6s ease-in-out infinite}
+.intro .cr{margin:14px 0 0;font-size:13px;font-weight:700;color:#F4F7F1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:9px 12px;border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+@keyframes glow{0%,100%{box-shadow:0 0 0 rgba(231,195,106,0),inset 0 1px 0 rgba(255,255,255,.45)}50%{box-shadow:0 0 26px rgba(231,195,106,.55),inset 0 1px 0 rgba(255,255,255,.45)}}
+.wv span{display:inline-block;animation:letter .9s ease-out both;animation-delay:calc(var(--i) * 22ms)}
+@keyframes letter{0%{transform:translateY(0)}30%{transform:translateY(-7px) scale(1.12)}60%{transform:translateY(2px)}100%{transform:translateY(0)}}
+
+.hint{position:fixed;left:50%;transform:translateX(-50%);bottom:112px;z-index:15;font-size:13px;color:#E9EFE7;padding:6px 14px;border-radius:999px;pointer-events:none;transition:opacity .6s;white-space:nowrap}
+
+.credit{top:50%;bottom:auto;transform:translate(-50%,-50%);font-size:clamp(10px,2vw,14px);font-weight:700;color:#1B2A20;
+  background:rgba(255,255,255,.5);backdrop-filter:blur(12px) saturate(160%);-webkit-backdrop-filter:blur(12px) saturate(160%);
+  border:1px solid rgba(255,255,255,.75);padding:8px 18px;pointer-events:auto;cursor:pointer;
+  box-shadow:0 10px 28px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.85)}
+/* last page: glassy geometric background, page drawn in multiply so its white margin shows it */
+.sheet.last{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 600' preserveAspectRatio='none'%3E%3Cg stroke='%232F4A34' stroke-opacity='.22' stroke-width='1' fill='none'%3E%3Cline x1='-320' y1='0' x2='280' y2='600'/%3E%3Cline x1='-320' y1='600' x2='280' y2='0'/%3E%3Cline x1='-280' y1='0' x2='320' y2='600'/%3E%3Cline x1='-280' y1='600' x2='320' y2='0'/%3E%3Cline x1='-240' y1='0' x2='360' y2='600'/%3E%3Cline x1='-240' y1='600' x2='360' y2='0'/%3E%3Cline x1='-200' y1='0' x2='400' y2='600'/%3E%3Cline x1='-200' y1='600' x2='400' y2='0'/%3E%3Cline x1='-160' y1='0' x2='440' y2='600'/%3E%3Cline x1='-160' y1='600' x2='440' y2='0'/%3E%3Cline x1='-120' y1='0' x2='480' y2='600'/%3E%3Cline x1='-120' y1='600' x2='480' y2='0'/%3E%3Cline x1='-80' y1='0' x2='520' y2='600'/%3E%3Cline x1='-80' y1='600' x2='520' y2='0'/%3E%3Cline x1='-40' y1='0' x2='560' y2='600'/%3E%3Cline x1='-40' y1='600' x2='560' y2='0'/%3E%3Cline x1='0' y1='0' x2='600' y2='600'/%3E%3Cline x1='0' y1='600' x2='600' y2='0'/%3E%3Cline x1='40' y1='0' x2='640' y2='600'/%3E%3Cline x1='40' y1='600' x2='640' y2='0'/%3E%3Cline x1='80' y1='0' x2='680' y2='600'/%3E%3Cline x1='80' y1='600' x2='680' y2='0'/%3E%3Cline x1='120' y1='0' x2='720' y2='600'/%3E%3Cline x1='120' y1='600' x2='720' y2='0'/%3E%3Cline x1='160' y1='0' x2='760' y2='600'/%3E%3Cline x1='160' y1='600' x2='760' y2='0'/%3E%3Cline x1='200' y1='0' x2='800' y2='600'/%3E%3Cline x1='200' y1='600' x2='800' y2='0'/%3E%3Cline x1='240' y1='0' x2='840' y2='600'/%3E%3Cline x1='240' y1='600' x2='840' y2='0'/%3E%3Cline x1='280' y1='0' x2='880' y2='600'/%3E%3Cline x1='280' y1='600' x2='880' y2='0'/%3E%3Cline x1='320' y1='0' x2='920' y2='600'/%3E%3Cline x1='320' y1='600' x2='920' y2='0'/%3E%3Cline x1='360' y1='0' x2='960' y2='600'/%3E%3Cline x1='360' y1='600' x2='960' y2='0'/%3E%3Cline x1='400' y1='0' x2='1000' y2='600'/%3E%3Cline x1='400' y1='600' x2='1000' y2='0'/%3E%3Cline x1='440' y1='0' x2='1040' y2='600'/%3E%3Cline x1='440' y1='600' x2='1040' y2='0'/%3E%3Cline x1='480' y1='0' x2='1080' y2='600'/%3E%3Cline x1='480' y1='600' x2='1080' y2='0'/%3E%3Cline x1='520' y1='0' x2='1120' y2='600'/%3E%3Cline x1='520' y1='600' x2='1120' y2='0'/%3E%3Cline x1='560' y1='0' x2='1160' y2='600'/%3E%3Cline x1='560' y1='600' x2='1160' y2='0'/%3E%3Cline x1='600' y1='0' x2='1200' y2='600'/%3E%3Cline x1='600' y1='600' x2='1200' y2='0'/%3E%3Ccircle cx='200' cy='300' r='120'/%3E%3Ccircle cx='200' cy='300' r='70'/%3E%3Ccircle cx='200' cy='300' r='20'/%3E%3Cpolygon points='200,150 330,380 70,380'/%3E%3Cpolygon points='200,450 280,300 120,300' stroke-opacity='.3'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat,linear-gradient(160deg,#EEF3EA,#CFE0CB)}
+.sheet.last img{mix-blend-mode:multiply}
+.sheet.last::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.4),rgba(255,255,255,.04) 45%,rgba(255,255,255,.28))}
+@media (prefers-reduced-motion:reduce){*,.backdrop,.title,.toc h2{animation:none!important;transition:none!important}}
+@media (max-width:520px){.top .right .btn{min-width:40px;padding:6px 8px}}
+@media (max-width:520px){.top{padding-inline:10px}.zoomgrp{gap:2px;padding:3px}.zoomgrp .btn{min-width:36px;min-height:36px;padding:4px 6px;font-size:15px}.zoomv{min-width:40px;font-size:13px}.top .right .btn#tocBtn{font-size:15px;padding:4px 10px}}
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="row">
+  <div class="right">
+    <button class="btn gold" id="tocBtn" aria-controls="toc" aria-expanded="false">الفهرس</button>
+    <div class="zoomgrp glass" id="zoomGrp" role="group" aria-label="التكبير">
+      <button class="btn" id="zoomOut" aria-label="تصغير">&minus;</button>
+      <span class="zoomv" id="zoomV" aria-live="polite">100%</span>
+      <button class="btn" id="zoomIn" aria-label="تكبير">+</button>
+      <button class="btn" id="zoomFit" aria-label="ملاءمة الصفحة للشاشة" title="ملاءمة الصفحة">&#x2922;</button>
+    </div>
+  </div>
+  </div>
+</header>
+
+<main class="stage" id="stage" aria-label="صفحات اللائحة">
+  <div class="sheet" id="sheet">
+    <img id="img" alt="">
+    <div class="sheen" aria-hidden="true"></div>
+    <div class="hotL" id="hotL" aria-hidden="true"></div>
+    <div class="hotR" id="hotR" aria-hidden="true"></div>
+    <div class="credit" id="credit">حقوق الإنشاء والتطوير - م. سامي سيد رزق - قطاع الخدمات والأنشطة</div>
+  </div>
+</main>
+<div class="hint glass" id="hint">اسحب يمينًا أو يسارًا لتقليب الصفحة · اضغط مرتين للتكبير</div>
+
+<footer class="dock">
+  <div class="group">
+    <button class="btn" id="firstBtn" aria-label="الذهاب إلى أول الملف">⏮</button>
+    <button class="btn" id="nextBtn" aria-label="الصفحة التالية">&larr;</button>
+  </div>
+  <div class="pagebox">
+    <button class="btn gold pagebtn" id="pageBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="رقم الصفحة الحالية، اضغط للانتقال"></button>
+    <div class="pop glass" id="pop" role="dialog" aria-label="الانتقال إلى صفحة">
+      <label for="pageIn">اكتب رقم الصفحة أو استخدم الأسهم</label>
+      <div class="spin">
+        <input id="pageIn" type="text" inputmode="numeric" autocomplete="off" aria-label="رقم الصفحة">
+        <div class="stack">
+          <button class="btn" id="upBtn" aria-label="الصفحة التالية بالرقم">&#9650;</button>
+          <button class="btn" id="downBtn" aria-label="الصفحة السابقة بالرقم">&#9660;</button>
+        </div>
+      </div>
+      <button class="btn gold go" id="goBtn">انتقال</button>
+    </div>
+  </div>
+  <div class="group">
+    <button class="btn" id="prevBtn" aria-label="الصفحة السابقة">&rarr;</button>
+    <button class="btn" id="lastBtn" aria-label="الذهاب إلى آخر الملف">⏭</button>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="toc glass" id="toc" aria-label="الفهرس">
+  <header>
+    <h2>الفهرس</h2>
+    <button class="btn" id="tocClose" aria-label="إغلاق الفهرس">&times;</button>
+  </header>
+  <ol id="tocList"></ol>
+</aside>
+
+<div class="intro" id="intro">
+  <div class="card glass">
+    <img id="coverImg" alt="صفحة الغلاف">
+    <h1>لائحة ممارسة مهنة الهندسة</h1>
+    <p>إصدار يوليو 2025 · نقابة المهندسين المصرية<br>100 صفحة بنفس شكل الملف الأصلي</p>
+    <button class="btn gold" id="startBtn">ابدأ القراءة</button>
+    <p class="cr" id="introCredit">حقوق الإنشاء والتطوير - م. سامي سيد رزق</p>
+  </div>
+</div>
+
+<script>
+const PAGES = Array.from({length: 100}, (_, i) => 'pages/' + String(i + 1).padStart(3, '0') + '.jpg');
+const TOC = [{"t": "كلمة نقيب المهندسين", "p": 2}, {"t": "كلمة وكيل النقابة ورئيس لجنة ممارسة المهنة", "p": 3}, {"t": "دور ورسالة لجنة ممارسة المهنة", "p": 4}, {"t": "الباب الأول: تعاريف - أهداف اللائحة - واجبات وحقوق المهندس", "p": 8}, {"t": "الباب الثاني: الشُّعَب الهندسية وتخصصاتها وإجراءات القيد", "p": 16}, {"t": "الباب الثالث: مجالات ممارسة مهنة الهندسة", "p": 20}, {"t": "الباب الرابع: فئات العضوية الهندسية والأحكام الانتقالية", "p": 38}, {"t": "الباب الخامس: التدريب والتأهيل والتقييمات", "p": 44}, {"t": "الباب السادس: أحكام وضوابط ممارسة المهنة", "p": 62}, {"t": "الباب السابع: أحكام وضوابط تقدير الأتعاب", "p": 88}, {"t": "الباب الثامن: أحكام وضوابط العقوبات وتطبيق الضبطية القضائية", "p": 94}, {"t": "المراجع", "p": 98}];
+const N = PAGES.length;
+let cur = 0, z = 1, px = 0, py = 0;
+
+const $ = id => document.getElementById(id);
+const sheet = $('sheet'), img = $('img'), stage = $('stage');
+const pageBtn = $('pageBtn'), pop = $('pop'), pageIn = $('pageIn');
+const hint = $('hint');
+const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const toWestern = s => s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+
+function sheetW(){ return sheet.getBoundingClientRect().width / z; }
+function sheetH(){ return sheet.getBoundingClientRect().height / z; }
+
+function apply(extraX = 0, tilt = 0){
+  sheet.style.transform = `translate3d(${px + extraX}px, ${py}px, 0) scale(${z}) rotateY(${tilt}deg)`;
+}
+function clampPan(){
+  const mx = (z - 1) * sheetW() / 2, my = (z - 1) * sheetH() / 2;
+  px = Math.max(-mx, Math.min(mx, px));
+  py = Math.max(-my, Math.min(my, py));
+}
+function setZoom(nz){
+  z = Math.max(1, Math.min(4, nz));
+  if (z === 1) { px = 0; py = 0; }
+  clampPan();
+  $('zoomV').textContent = Math.round(z * 100) + '%';
+  apply();
+}
+
+function render(){
+  img.src = PAGES[cur];
+  img.alt = 'صفحة ' + AR(cur + 1) + ' من ' + AR(N);
+  pageBtn.textContent = AR(cur + 1) + ' / ' + AR(N);
+  $('credit').classList.toggle('on', cur === N - 1);
+  sheet.classList.toggle('last', cur === N - 1);
+  $('nextBtn').disabled = cur === N - 1;
+  $('lastBtn').disabled = cur === N - 1;
+  $('prevBtn').disabled = cur === 0;
+  $('firstBtn').disabled = cur === 0;
+  document.querySelectorAll('#tocList button').forEach(b => b.classList.toggle('now', +b.dataset.p === cur + 1));
+  try { localStorage.setItem('lawPage', String(cur)); } catch (e) {}
+}
+
+// Turn with an animation. In Arabic reading order "forward" moves to the left.
+function go(i, dir){
+  i = Math.max(0, Math.min(N - 1, i));
+  if (i === cur) { apply(); return; }
+  if (dir === 0) dir = i > cur ? 1 : -1;
+  const W = sheetW() * z;
+  const out = dir > 0 ? -W : W;
+  sheet.classList.remove('drag');
+  sheet.style.transform = `translate3d(${px + out}px, ${py}px, 0) scale(${z}) rotateY(${dir > 0 ? -14 : 14}deg)`;
+  setTimeout(() => {
+    sheet.classList.add('drag');
+    sheet.style.transform = `translate3d(${px - out}px, ${py}px, 0) scale(${z}) rotateY(${dir > 0 ? 14 : -14}deg)`;
+    cur = i; render();
+    void sheet.offsetWidth;
+    sheet.classList.remove('drag');
+    sheet.classList.remove('flash'); void sheet.offsetWidth; sheet.classList.add('flash');
+    apply();
+  }, 300);
+}
+function step(d){ if (z === 1) go(cur + d, d); }
+
+// page-number popover
+function openPop(open){
+  pop.classList.toggle('open', open);
+  pageBtn.setAttribute('aria-expanded', String(open));
+  if (open) { pageIn.value = AR(cur + 1); pageIn.focus(); pageIn.select(); }
+}
+function commitJump(){
+  const v = parseInt(toWestern(pageIn.value.trim()), 10);
+  if (isNaN(v) || v < 1 || v > N) { pageIn.value = AR(cur + 1); pageIn.style.borderColor = '#E0736B'; setTimeout(() => pageIn.style.borderColor = '', 800); return; }
+  openPop(false);
+  if (z !== 1) setZoom(1);
+  go(v - 1, 0);
+}
+pageBtn.onclick = () => openPop(!pop.classList.contains('open'));
+$('upBtn').onclick = () => { const v = parseInt(toWestern(pageIn.value), 10) || cur + 1; pageIn.value = AR(Math.min(N, v + 1)); };
+$('downBtn').onclick = () => { const v = parseInt(toWestern(pageIn.value), 10) || cur + 1; pageIn.value = AR(Math.max(1, v - 1)); };
+$('goBtn').onclick = commitJump;
+pageIn.addEventListener('keydown', e => { if (e.key === 'Enter') commitJump(); if (e.key === 'Escape') openPop(false); if (e.key === 'ArrowUp') { e.preventDefault(); $('upBtn').click(); } if (e.key === 'ArrowDown') { e.preventDefault(); $('downBtn').click(); } });
+document.addEventListener('pointerdown', e => { if (pop.classList.contains('open') && !pop.contains(e.target) && e.target !== pageBtn) openPop(false); });
+
+// dynamic touch feedback on every control: press with a light glow that follows the finger, pull toward it, then bounce back on release
+let activeBtn = null;
+function pressFx(el, x, y, down){
+  const r = el.getBoundingClientRect();
+  const mx = ((x - r.left) / r.width) * 100, my = ((y - r.top) / r.height) * 100;
+  el.style.setProperty('--mx', mx + '%'); el.style.setProperty('--my', my + '%');
+  if (down) {
+    el.classList.remove('bounce'); el.classList.add('press');
+    const k = 0.12, tx = (x - (r.left + r.width / 2)) * k, ty = (y - (r.top + r.height / 2)) * k;
+    el.style.setProperty('--tx', Math.max(-4, Math.min(4, tx)) + 'px'); el.style.setProperty('--ty', Math.max(-4, Math.min(4, ty)) + 'px');
+    const rp = document.createElement('span'); rp.className = 'ripple';
+    rp.style.left = (x - r.left) + 'px'; rp.style.top = (y - r.top) + 'px';
+    el.appendChild(rp); setTimeout(() => rp.remove(), 650);
+  } else {
+    el.classList.remove('press'); el.style.setProperty('--tx', '0px'); el.style.setProperty('--ty', '0px');
+    el.classList.add('bounce'); setTimeout(() => el.classList.remove('bounce'), 470);
+  }
+}
+const PRESSABLE = '.btn,.toc li button';
+document.addEventListener('pointerdown', e => {
+  const el = e.target.closest(PRESSABLE);
+  if (!el || el.disabled) return;
+  activeBtn = el; pressFx(el, e.clientX, e.clientY, true);
+});
+document.addEventListener('pointermove', e => {
+  if (!activeBtn) return;
+  const r = activeBtn.getBoundingClientRect();
+  if (e.clientX < r.left - 30 || e.clientX > r.right + 30 || e.clientY < r.top - 30 || e.clientY > r.bottom + 30) { pressFx(activeBtn, e.clientX, e.clientY, false); activeBtn = null; return; }
+  pressFx(activeBtn, e.clientX, e.clientY, true);
+});
+function release(){ if (activeBtn) { pressFx(activeBtn, 0, 0, false); activeBtn = null; } }
+document.addEventListener('pointerup', release);
+document.addEventListener('pointercancel', release);
+
+// sidebar index
+function openToc(o){
+  $('toc').classList.toggle('open', o);
+  $('scrim').classList.toggle('open', o);
+  $('tocBtn').setAttribute('aria-expanded', String(o));
+  if (o) { const b = document.querySelector('#tocList button.now'); if (b) b.scrollIntoView({block: 'center'}); }
+}
+$('tocBtn').onclick = () => openToc(true);
+$('tocClose').onclick = () => openToc(false);
+$('scrim').onclick = () => openToc(false);
+$('tocList').innerHTML = TOC.map(t => `<li><button data-p="${t.p}"><span>${t.t}</span><span class="pn">${AR(t.p)}</span></button></li>`).join('');
+$('tocList').addEventListener('click', e => {
+  const b = e.target.closest('button[data-p]'); if (!b) return;
+  openToc(false);
+  if (z !== 1) setZoom(1);
+  go(+b.dataset.p - 1, 0);
+});
+
+// buttons
+$('nextBtn').onclick = () => step(1);
+$('prevBtn').onclick = () => step(-1);
+$('firstBtn').onclick = () => { if (z !== 1) setZoom(1); go(0, -1); };
+$('lastBtn').onclick = () => { if (z !== 1) setZoom(1); go(N - 1, 1); };
+$('zoomIn').onclick = () => setZoom(z + 0.5);
+$('zoomOut').onclick = () => setZoom(z - 0.5);
+$('zoomFit').onclick = () => setZoom(1);
+$('hotL').onclick = () => { if (z === 1) step(1); };
+$('hotR').onclick = () => { if (z === 1) step(-1); };
+
+// touch dynamics: follow the finger, carry velocity, commit or spring back; pinch and double-tap to zoom; pan when zoomed
+let mode = null, sx = 0, sy = 0, spx = 0, spy = 0, dx = 0, lastX = 0, lastT = 0, vx = 0, pinch0 = 0, pinchZ = 1, lastTap = 0;
+stage.addEventListener('touchstart', e => {
+  hint.style.opacity = 0;
+  if (e.touches.length === 2) {
+    mode = 'pinch';
+    pinch0 = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    pinchZ = z; sheet.classList.add('drag'); return;
+  }
+  const t = e.touches[0];
+  sx = t.clientX; sy = t.clientY; spx = px; spy = py; dx = 0; lastX = t.clientX; lastT = performance.now(); vx = 0;
+  mode = null;
+  sheet.classList.add('drag');
+  const now = Date.now();
+  if (now - lastTap < 300) { // double tap toggles zoom
+    lastTap = 0; sheet.classList.remove('drag');
+    if (z > 1) setZoom(1); else { setZoom(2.4); }
+    mode = 'done';
+  }
+  lastTap = now;
+}, {passive: true});
+stage.addEventListener('touchmove', e => {
+  if (mode === 'done') return;
+  if (mode === 'pinch' && e.touches.length === 2) {
+    e.preventDefault();
+    const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    setZoom(pinchZ * d / pinch0);
+    return;
+  }
+  if (e.touches.length !== 1) return;
+  const t = e.touches[0];
+  const ddx = t.clientX - sx, ddy = t.clientY - sy;
+  if (mode === null) {
+    if (Math.abs(ddx) < 6 && Math.abs(ddy) < 6) return;
+    if (z > 1) mode = 'pan';
+    else mode = Math.abs(ddx) > Math.abs(ddy) ? 'turn' : 'scroll';
+  }
+  if (mode === 'scroll') return;
+  e.preventDefault();
+  const now = performance.now();
+  vx = (t.clientX - lastX) / Math.max(1, now - lastT);
+  lastX = t.clientX; lastT = now;
+  if (mode === 'pan') {
+    px = spx + ddx; py = spy + ddy; clampPan(); apply(); return;
+  }
+  dx = ddx;
+  let x = dx, tilt = Math.max(-14, Math.min(14, -dx / 22));
+  if ((cur === 0 && dx > 0) || (cur === N - 1 && dx < 0)) x = dx * 0.3;
+  apply(x, tilt);
+}, {passive: false});
+stage.addEventListener('touchend', e => {
+  if (mode === 'pinch') { mode = null; sheet.classList.remove('drag'); if (z < 1.05) setZoom(1); return; }
+  if (mode === 'pan') { mode = null; sheet.classList.remove('drag'); return; }
+  if (mode === 'turn') {
+    sheet.classList.remove('drag');
+    const W = sheetW();
+    const fast = Math.abs(vx) > 0.55 && Math.abs(dx) > 30;
+    const far = Math.abs(dx) > W * 0.22;
+    mode = null;
+    if (dx < 0 && (fast || far) && cur < N - 1) go(cur + 1, 1);
+    else if (dx > 0 && (fast || far) && cur > 0) go(cur - 1, -1);
+    else apply();
+    return;
+  }
+  mode = null;
+  sheet.classList.remove('drag');
+  apply();
+});
+
+// keyboard
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowLeft') step(1);
+  if (e.key === 'ArrowRight') step(-1);
+  if (e.key === 'Home') { setZoom(1); go(0, -1); }
+  if (e.key === 'End') { setZoom(1); go(N - 1, 1); }
+  if (e.key === 'Escape') { openToc(false); openPop(false); }
+  if (e.key === '+' || e.key === '=') setZoom(z + 0.5);
+  if (e.key === '-') setZoom(z - 0.5);
+});
+
+// title screen
+$('coverImg').src = PAGES[0];
+$('startBtn').onclick = () => { $('intro').classList.add('gone'); };
+$('intro').addEventListener('click', e => { if (e.target === $('intro')) $('intro').classList.add('gone'); });
+
+// balance the index button with the whole zoom group
+function balance(){
+  const g = $('zoomGrp'), b = $('tocBtn');
+  b.style.width = g.offsetWidth + 'px';
+  b.style.height = g.offsetHeight + 'px';
+}
+window.addEventListener('resize', balance);
+
+// touch dynamics on the credit line: each letter lifts in a wave when touched
+function splitText(el){
+  const s = el.textContent;
+  el.innerHTML = [...s].map((c, i) => `<span style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+  el.addEventListener('pointerdown', () => { el.classList.remove('wv'); void el.offsetWidth; el.classList.add('wv'); });
+  el.addEventListener('animationend', () => el.classList.remove('wv'));
+}
+splitText($('credit'));
+splitText($('introCredit'));
+
+// start
+try { const s = parseInt(localStorage.getItem('lawPage'), 10); if (!isNaN(s) && s >= 0 && s < N) cur = s; } catch (e) {}
+render();
+apply();
+balance();
+setTimeout(() => hint.style.opacity = 0, 4500);
+
+// launch from the home-screen shortcuts (?page=N or ?toc=1), and register the service worker for offline use
+(function(){
+  const qp = new URLSearchParams(location.search);
+  let jumped = false;
+  if (qp.has('page')) { const p = parseInt(qp.get('page'), 10); if (p >= 1 && p <= N) { cur = p - 1; jumped = true; } }
+  if (jumped || qp.has('toc')) $('intro').classList.add('gone');
+  render();
+  if (qp.has('toc')) openToc(true);
+  if (location.search) history.replaceState(null, '', location.pathname);
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+  }
+})();
+</script>
+</body>
+</html>
